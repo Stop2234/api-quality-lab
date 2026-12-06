@@ -1,0 +1,782 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Quality Lab JSONL 1.1 record",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.1"
+        },
+        "record_type": {
+          "const": "run_start"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "spec_hash": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scenario_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scenario_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "inputs": {
+              "type": "object"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "generator_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "base_url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target_mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "initial_state_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "settings": {
+              "type": "object",
+              "properties": {
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 120000
+                },
+                "retries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "concurrency": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "repetitions": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "retry_non_idempotent": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "timeout_ms",
+                "retries",
+                "concurrency",
+                "repetitions",
+                "retry_non_idempotent"
+              ],
+              "additionalProperties": false
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "operation_key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "operation_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "supported": {
+                    "type": "boolean"
+                  },
+                  "selected": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation_key",
+                  "operation_id",
+                  "supported",
+                  "selected",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "check_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "step_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "operation_key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fingerprint": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "check_id",
+                  "step_id",
+                  "operation_key",
+                  "fingerprint"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "spec_hash",
+            "scenario_id",
+            "scenario_version",
+            "inputs",
+            "seed",
+            "generator_version",
+            "base_url",
+            "target_mode",
+            "initial_state_id",
+            "settings",
+            "operations",
+            "checks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "run_id",
+        "timestamp",
+        "manifest"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.1"
+        },
+        "record_type": {
+          "const": "attempt"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repetition_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "request": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "body": {},
+            "body_truncated": {
+              "type": "boolean"
+            },
+            "body_state": {
+              "enum": [
+                "absent",
+                "json",
+                "omitted"
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "url",
+            "headers",
+            "body",
+            "body_truncated",
+            "body_state"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "body_state": {
+                    "const": "absent"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "body": {
+                    "type": "null"
+                  },
+                  "body_truncated": {
+                    "const": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "body_state": {
+                    "const": "json"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "body_truncated": {
+                    "const": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "body_state": {
+                    "const": "omitted"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "body": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "body": {},
+                "body_truncated": {
+                  "type": "boolean"
+                },
+                "body_state": {
+                  "enum": [
+                    "absent",
+                    "json",
+                    "omitted"
+                  ]
+                }
+              },
+              "required": [
+                "headers",
+                "body",
+                "body_truncated",
+                "body_state"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "body_state": {
+                        "const": "absent"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "body": {
+                        "type": "null"
+                      },
+                      "body_truncated": {
+                        "const": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "body_state": {
+                        "const": "json"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "body_truncated": {
+                        "const": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "body_state": {
+                        "const": "omitted"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "body": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assertion_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "status",
+                  "content_type",
+                  "schema",
+                  "exists",
+                  "not_exists",
+                  "eq",
+                  "ne",
+                  "lt",
+                  "le",
+                  "gt",
+                  "ge",
+                  "body_absent"
+                ]
+              },
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expected": {},
+              "actual": {},
+              "passed": {
+                "type": "boolean"
+              },
+              "message": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "assertion_id",
+              "kind",
+              "path",
+              "expected",
+              "actual",
+              "passed",
+              "message"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "body_absent"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "path": {
+                      "type": "null"
+                    },
+                    "expected": {
+                      "const": true
+                    },
+                    "actual": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "outcome": {
+          "enum": [
+            "passed",
+            "contract_failed",
+            "functional_failed",
+            "http_error",
+            "timeout",
+            "network_error",
+            "cancelled"
+          ]
+        },
+        "error_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error_message": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "run_id",
+        "timestamp",
+        "step_id",
+        "check_id",
+        "operation_key",
+        "repetition_index",
+        "execution_id",
+        "attempt_id",
+        "attempt_no",
+        "started_at",
+        "duration_ms",
+        "http_status",
+        "request",
+        "response",
+        "assertions",
+        "outcome",
+        "error_type",
+        "error_message"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.1"
+        },
+        "record_type": {
+          "const": "step_result"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repetition_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "passed",
+            "contract_failed",
+            "functional_failed",
+            "http_error",
+            "timeout",
+            "network_error",
+            "cancelled",
+            "skipped"
+          ]
+        },
+        "attempt_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempt_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "final_attempt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "initial_state_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "run_id",
+        "timestamp",
+        "step_id",
+        "check_id",
+        "operation_key",
+        "repetition_index",
+        "execution_id",
+        "outcome",
+        "attempt_count",
+        "attempt_ids",
+        "final_attempt_id",
+        "reason",
+        "initial_state_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.1"
+        },
+        "record_type": {
+          "const": "run_end"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "cancelled"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "planned_executions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "finished_executions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "additional_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeouts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed_steps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed_attempts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cancelled": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "planned_executions",
+            "finished_executions",
+            "attempts",
+            "additional_attempts",
+            "timeouts",
+            "failed_steps",
+            "failed_attempts",
+            "skipped",
+            "cancelled"
+          ],
+          "additionalProperties": false
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "supported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "selected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tested": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "total",
+            "supported",
+            "selected",
+            "tested"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "run_id",
+        "timestamp",
+        "status",
+        "counts",
+        "coverage"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
